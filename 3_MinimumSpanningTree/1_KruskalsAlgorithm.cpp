@@ -5,6 +5,17 @@
 #include <algorithm>
 using namespace std;
 
+class triple{
+public:
+    int w, u, v;
+    triple(int x, int y, int z){
+        w = x; u = y; v = z;
+    }
+    bool operator<(const triple& other) const { // for sort to work
+        return w < other.w;
+    }
+};
+
 class Graph {
 
 public:
@@ -64,6 +75,30 @@ public:
             }
         }
         cout << "Total Cost: " << totalCost << endl;
+    }
+
+    void kruskalByMatrix(vector<vector<int>> graph){
+        vector<triple> edges;
+        for (int i = 0; i < n; i++){
+            for (int j = 0; j < n; j++){
+                if (i != j && graph[i][j] != 0){
+                    edges.push_back({graph[i][j], i, j});
+                }
+            }
+        }
+        sort(edges.begin(), edges.end());
+        parent.resize(n); sz.resize(n, 1);
+        for (int i = 0; i < n; i++) parent[i] = i;
+        int totalweight = 0;
+        for (auto ed : edges) {
+            int w = ed.w, u = ed.u, v = ed.v;
+            if (find(u) != find(v)){
+                unionSet(u, v);
+                totalweight += w;
+                cout << u << ":" << v << " " << w << endl;
+            }
+        }
+        cout << totalweight << endl;
     }
 };
 

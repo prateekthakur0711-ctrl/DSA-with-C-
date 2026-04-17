@@ -47,7 +47,97 @@ node* buildBST() {
 	return root;
 }
 
+node* findMin(node* root){
+    while(root->left != NULL){
+        root = root->left;
+    }
+    return root;
+}
 
+node* deleteNode(node* root, int key){
+    if (root == NULL) return NULL;
+    if (key < root->data) {
+        root->left = deleteNode(root->left, key);
+    }
+    else if (key > root->data) {
+        root->right = deleteNode(root->right, key);
+    }
+    else {
+        // Case 1: No child
+        if (root->left == NULL && root->right == NULL){
+            delete root;
+            return NULL;
+        }
+        // Case 2: One child
+        if (root->left == NULL){
+            node* temp = root->right;
+            delete root;
+            return temp;
+        }
+        if (root->right == NULL){
+            node* temp = root->left;
+            delete root;
+            return temp;
+        }
+        // Case 3: Two children
+        node* successor = findMin(root->right);
+        root->data = successor->data;
+        root->right = deleteNode(root->right, successor->data);
+    }
+    return root;  
+}
+
+node* inorderPredecessor(node* root, int key) {
+    node* pre = NULL;
+    node* curr = root;
+
+    while (curr != NULL) {
+        if (key > curr->data) {
+            pre = curr;          // possible predecessor
+            curr = curr->right;
+        }
+        else if (key < curr->data) {
+            curr = curr->left;
+        }
+        else {
+            // Found node
+            if (curr->left != NULL) {
+                node* temp = curr->left;
+                while (temp->right != NULL)
+                    temp = temp->right;
+                pre = temp;
+            }
+            break;
+        }
+    }
+    return pre;
+}
+
+node* inorderSuccessor(node* root, int key) {
+    node* suc = NULL;
+    node* curr = root;
+
+    while (curr != NULL) {
+        if (key < curr->data) {
+            suc = curr;          // possible successor
+            curr = curr->left;
+        }
+        else if (key > curr->data) {
+            curr = curr->right;
+        }
+        else {
+            // Found node
+            if (curr->right != NULL) {
+                node* temp = curr->right;
+                while (temp->left != NULL)
+                    temp = temp->left;
+                suc = temp;
+            }
+            break;
+        }
+    }
+    return suc;
+}
 
 void preorder(node* root) {
 	if (root == NULL) { // Tree hi nhi hai toh vapis jaao kuch nhi print ho paega..
