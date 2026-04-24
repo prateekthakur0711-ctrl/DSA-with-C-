@@ -53,7 +53,7 @@ node* leftRotate(node* y) {
     x->height = max(height(x->left), height(x->right)) + 1;
     y->height = max(height(y->left), height(y->right)) + 1;
 
-    return y;
+    return x;
 }
 
 node* insertInAVL(node* root ,int key){
